@@ -1034,7 +1034,11 @@ The commutative diagram in the following theorem captures most of the ideas in t
 \label{theorem:main}
 The following diagram commutes, where each of the hook arrows are embedded Lie subgroup inclusions,
 the double-shafted arrows are Lie group isomorphisms, $\Ad$ is the Lie group adjoint representation, $X$ is its range, and
- $\pi = f \circ \Ad \circ Q^{-1}$. Furthermore $\pi$ is a Lie group double covering map.
+ $\pi = f \circ \Ad \circ Q^{-1}$. 
+Furthermore, $f \circ \Ad:\H_1\map\SO(3)$ takes a quaternion $q$ of norm 1 to 
+the matrix of the rotation by $2\ang(q)$ about $\axis(q)$. 
+ Furthermore $\pi$ is a Lie group double covering map.
+
 
 $$
 \begin{tikzcd}
@@ -1053,11 +1057,17 @@ $$
 from $\H_1$ to $\SU(2)$, by Corollary \ref{corollary:h_1_lie_subgroup}.
 \item $\H_0$ is the Lie algebra of $H_1$ by Lemma \ref{lemma:h0_lie_algebra_of_h1}, so the adjoint representation of
 $\H_1$ is $\Ad:H_1\map\GL(\H_0)$ by definition.
-\item The trivial isomorphism $g$ is induced by our identification of $\R^3$ with $\H_0$.
+\item The trivial isomorphism $g$ is induced by our identification of $\R^3$ with $\H_0$,
+as well as te identification of  $\GL(3,R)$ with $\GL(\R^3)$. (In other words we identify
+the matrix of a rotation with the rotation.)
 \item We are defining $X$ to be the range of $\Ad$ and we are defining $f$ to be $g\restr X$.
 \item The range of $f$ is $\SO(3)$ by Theorem \ref{theorem:adjoint_as_rotation}
-which tells us that every element in the range of $f \circ \Ad$ is a rotation, and that every rotation is 
+which tells us that every element in the range of $f \circ \Ad$ is the matrix of
+a rotation, and that every rotation matrix is 
 $f(\Ad(q))$ for some $q\in\H_1$.
+\item $\Ad$ maps $q$ to $\Pi_q$ from Theorem \ref{theorem:adjoint_as_rotation}. So 
+$f \circ \Ad:\H_1\map\SO(3)$ takes a quaternion $q$ of norm 1 to 
+the matrix of the rotation by $2\ang(q)$ about $\axis(q)$. 
 \item $\SO(3)$ is an embedded Lie subgroup of $\GL(3,\R)$ by Example 8.35 of \cite{Lee_Smooth_Book}. So also $X$ is 
 an embedded Lie subgroup of $\GL(\H_0)$
 \item $\ker(\Ad) = \singleton{1,-1}$ by Corollary \ref{corollar:ker_adj} so $\ker(\pi) = \singleton{I, -I}$.
@@ -1072,6 +1082,44 @@ has cardinality 2, it is a double-covering.
 \end{enumerate}
 \end{proof}
 
+To illustrate the double cover, we give an example of a particular loop in $\SO(3)$ and its
+two lifts to paths in $\SU(2)$.
+
+Let
+$$ A(\theta) = 
+\begin{pmatrix}
+0 & 0 & 0 \\
+0 & \cos(\theta) & -\sin(\theta) \\
+0 & \sin(\theta) & \cos(\theta)
+\end{pmatrix}
+$$
+for $0\leq\theta\leq 2\pi$. So $A$ is the closed loop in $\SO(3)$ at the identity
+such that $A(\theta)$ is the matrix of the rotation by $\theta$ radians
+about the $z$ axis, i.e. about the vector $\vec{k}$.
+
+The loop $A(\theta)$ lifts to two paths in $\SU(2)$. Let
+$$ q_1(\varphi) =
+\begin{pmatrix}
+\cos(\varphi) \\
+\sin(\varphi) \vec{k}
+\end{pmatrix}
+\text{ and }
+q_2(\varphi) = -q_1(\varphi) =
+\begin{pmatrix}
+\cos(\pi - \varphi) \\
+-\sin(\pi - \varphi) \vec{k}
+\end{pmatrix}
+$$
+for $0\leq\varphi\leq\pi$.
+$q_1(\varphi)$ is a path in $\H_1$ from 1 to -1
+and $q_2(\varphi)$ is a path in $\H_1$ from -1 to 1 and for
+$0\leq\varphi\leq\pi$, 
+$\pi(Q(q_1(\varphi))) = \pi(Q(q_2(\varphi))) = A(2\varphi)$.
+This is because $\pi(Q(q_1(\varphi)))=f(\Ad(q_1(\varphi)))$ which is the matrix of the rotation
+by $2\varphi$ radians about $\vec{k}$. Similarly $\pi(Q(q_2(\varphi)))$ is the matrix of the
+rotation by $2\pi - 2\varphi$ radians about $-\vec{k}$, which is the same as a rotation of
+$2\varphi$ radians about $\vec{k}$.
+
 \begin{corollary}
 $\SO(3)$ is homeomorphic to $\R\P^3$, real, projective 3-space.
 \end{corollary}
@@ -1081,11 +1129,14 @@ corresponding to the group homomorphism $\pi$ from Theorem \ref{theorem:main} id
 its antipodal point.
 \end{proof}
 
+We will give a more explicit description of this homeomorphism in the next subsection.
+
 \subsection{Visualizing the Double Cover}
 
 Let $\tau:\SU(2)\map\S^3$ be a homeomorphism and let $\mu:\SO(3)\map\R\P^3$ be a homeomorphism and let
 $\sigma:\S^3\map\R\P^3$ be a topological covering map.
-The following diagram commutes:
+The following diagram commutes and extends the previous commutative diagram. (Unlike the rest of the
+double-shafted arrows, $\tau$ and $\mu$ are only homeomorphisms, not lie-group isomorphisms. )
 
 
 $$
@@ -1102,11 +1153,11 @@ It is possible to \emph{visualize} $\S^3$ and $\R\P^3$ because they are both hom
 
 
 
- By Example ??? from \cite{Lee_Topology_Book},
+ By the ideas in Problem 5-12 from \cite{Lee_Topology_Book},
   $\R\P^3$ is homeomorphic to the quotient space obtained by starting with
   $\bar{\B^3}$, the closed 3-ball, and identifying antipodal points on
   its boundary sphere. We will call this the model space of $\R\P^3$.
-  By Example ??? from \cite{Lee_Topology_Book},
+  By the three-dimensional analog of Example 3.78(b) from \cite{Lee_Topology_Book},
  $\S^3$ is homeomorphic to the quotient space obtained by starting with two
  copies of $\bar{\B^3}$  and identifying corresponding points on
  their respective boundary spheres. We call this the model space of $\S^3$.
@@ -1125,7 +1176,7 @@ under the quotient map.
 
 For $q\in\H_1$ say that $q$ is \emph{northern} if its real part is positive,
 $q$ is \emph{southern} if its real part is negative, and $q$ is \emph{equatorial}
-if its real part is zero.
+if its real part is zero, i.e. $q\in\H_1\intersect\H_0$.
 
 Fix $q\in\H_1$ and write $$q=\begin{pmatrix}\cos(\varphi) \\ \sin(\varphi) \vec{v}\end{pmatrix}$$
 with $0\leq\varphi\leq\pi$ and $|\vec{v}|=1$.  
@@ -1147,8 +1198,8 @@ subsection we have switched to using $\varphi$ for $\ang(q)$ and $\theta$ for $2
 
 
 We now define $\tau(Q(q))$, and $\sigma(\tau(Q(q))) = \mu(\pi(Q(q)))= \mu(\pi(Q(-q)))$,
-conditioning on whether $q$ is northern, southern, or equitorial.
-Note that if $q$ is northern then $-q$ is southern, and vice versa. $q$ is equitorial iff $-q$ is.
+conditioning on whether $q$ is northern, southern, or equatorial.
+Note that if $q$ is northern then $-q$ is southern, and vice versa. $q$ is equatorial iff $-q$ is.
 \begin{itemize}
 \item $q$ is northern iff $0\leq\varphi<\frac{\pi}{2}$. In this case define:
   \begin{itemize} 
@@ -1161,7 +1212,7 @@ Note that if $q$ is northern then $-q$ is southern, and vice versa. $q$ is equit
   	$B_{\text{left}}$. 
   	\item $\sigma(\tau(Q(q)))=[s]$ where $s$ the point $-\sin(\varphi) \vec{v}$ in the interior of $B$.
    \end{itemize}
-\item $q$ is equitorial iff $\varphi=\frac{\pi}{2}$. In this case define:
+\item $q$ is equatorial iff $\varphi=\frac{\pi}{2}$. In this case define:
   \begin{itemize}
   	\item $\tau(Q(q))=[p_1]=[p_2]$  where $p_1$ is the point $\vec{v}$ in the boundary sphere of
 $B_{\text{left}}$ and $p_2$ is the point  $\vec{v}$ in the boundary sphere of
@@ -1173,11 +1224,14 @@ $\vec{v}$ in the boundary sphere of $B$ and $s_2$ is the point $-\vec{v}$ in the
 
 An informal but suggestive way to remember what is happening is the following:
 \begin{itemize}
-\item The interior of $B_{\text{right}}$ represents the northern hemisphere of $\S^3$ with the origin
-representing the north pole.
+\item The interior of $B_{\text{right}}$ represents the northern hemisphere of $\S^3$ and
+the northern elements of $\H_1$ with the origin
+representing the north pole of $\S^3$ and the quaternion 1.
 \item The interior of $B_{\text{left}}$ represents the southern hemisphere of $\S^3$
-with the origin representing the south pole.
-\item The identified boundary spheres of $B_{\text{left}}$ and $B_{\text{right}}$ represent the equator of $\S^3$.
+and the southern elements of $\H_1$
+with the origin representing the south pole and the quaternion $-1$.
+\item The identified boundary spheres of $B_{\text{left}}$ and $B_{\text{right}}$ represent the equator of $\S^3$
+and the elements of $\H_1\intersect\H_0$.
 \item The point $\sin(\varphi)\vec{v}$ in the interior of $B$ represents 
 the rotation by $\theta=2\varphi$ radians about $\vec{v}$, for $0\leq\varphi<\frac{\pi}{2}$, and $0\leq\theta<\pi$,
 with the origin of $B$ representing the identity rotation.
@@ -1199,45 +1253,87 @@ $\sin(\varphi)\vec{v}\in B_{\text{right}}$ and $-\sin(\varphi)\vec{v}\in B_{\tex
 
 
 
-The figure below illustrates our visulaization of the double cover by exhibitting the lift from $\SO(3)$ to $\SU(2)$ of a particular path in $\SO(3)$. Let
-$$ A(\theta) = 
-\begin{pmatrix}
-0 & 0 & 0 \\
-0 & \cos(\theta) & -\sin(\theta) \\
-0 & \sin(\theta) & \cos(\theta)
-\end{pmatrix}
-$$
-for $0\leq\theta\leq 2\pi$. So $A$ is the loop in $\SO(3)$ at the identity
-such tha $A(\theta)$ is the matrix of the rotation by $\theta$ radians
-about the $z$ axis. Let $a$ be the center of $B$ so 
-$a=\mu(A(0)) =\mu(A(2\pi)) = \mu(I)$. Let $b=\mu(A(\pi))$ so that $b$ is the point in the model space of $\R\P^3$ represented by the north and south poles of $B$. The
+The figure below illustrates our visulaization of the double cover by exhibitting
+the loop $A(\theta)$ in $\SO(3)$ from the previous sub-section
+ and its two lifts to the
+the paths $q_1(\varphi)$ and $q_2(\varphi)$.
+
+
+ Let $a$ be the center of $B$ so 
+$[a]=\mu(A(0)) =\mu(A(2\pi)) = \mu(I)$. Let $[b]=\mu(A(\pi))$ so that $[b]$ is the point in the model space of $\R\P^3$ represented by the north and south poles of $B$. The
 image under $\mu$ of the path $A(\theta), 0\leq\theta\leq 2\pi$ is the path 
-$\angles{a,b,a}$ in $\R\P^3$, visualized as the path $\angles{a,b,a}$ in $B$ 
+$\angles{[a],[b],[a]}$ in $\R\P^3$, visualized as the path $\angles{a,b,a}$ in $B$ 
 in the figure below.
 
-This loop in $\R\P^3$ lifts to two loops in $\S^3$.
+This loop in $\R\P^3$ lifts to two paths in $\S^3$.
 Let $a_1$ be the center of $B_{\text{right}}$ and
-$a_2$ the center of $B_{\text{left}}$. Let $b_1$ be the point in the model space
+$a_2$ the center of $B_{\text{left}}$. So 
+$[a_1] = \tau(Q(q_1(0))) = \tau(Q(q_2(\pi))) = \tau(Q(1)$
+and $[a_2] = \tau(Q(q_1(\pi))) = \tau(Q(q_2(0))) = \tau(Q(-1))$.
+Let $[b_1]$ be the point in the model space
 of $\S^3$ represented by the north poles of $B_{\text{left}}$ and $B_{\text{right}}$.
-Let $b_2$ be the point in the model space
+So $[b_1] = \tau(Q(q_1(\frac{\pi}{2}))) = \tau(Q(q(\vec{k})))$.
+Let $[b_2]$ be the point in the model space
 of $\S^3$ represented by the south poles of $B_{\text{left}}$ and $B_{\text{right}}$.
-Then the path $\angles{a,b,a}$ in $\R\P^3$ lifts to the paths
-$\angles{a_1,b_1,a_2}$ and $\angles{a_2,b_2,a_1}$ in $\S^3$, visualized as the
-paths with those labels in $B_{\text{left}}$ and $B_{\text{right}}$.
+So $[b_2] = \tau(Q(q_2(\frac{\pi}{2}))) = \tau(Q(q(-\vec{k})))$.
+
+
+
+
+
+Then the loop $\angles{[a],[b],[a]}$ in $\R\P^3$ lifts to the paths
+$\angles{[a_1],[b_1],[a_2]}$ and $\angles{[a_2],[b_2],[a_1]}$ in $\S^3$, visualized as the
+paths $\angles{a_1, b_1,a_2}$ and $\angles{a_2,b_2,a_1}$ in $B_{\text{right}}$ and $B_{\text{left}}$.
 
 
 
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm}m{0.8\textwidth}}
-  This path in $\R\P^3$: $\angles{a,b,a}\cdots$ &
+  This loop in $\R\P^3$: $\angles{a,b,a}$, representing the loop $A(\theta), 0\leq\theta\leq 2\pi$, in $\SO(3)\cdots$ &
   \includegraphics[width=0.4\textwidth]{RP3} \\[1em]
-  lifts to these two paths in $\S^3$: $\angles{a_1,b_1,a_2}$ and $\angles{a_2,b_2,a_1}$.
+  lifts to these two paths in $\S^3$: $\angles{a_1,b_1,a_2}$ and $\angles{a_2,b_2,a_1}$,
+  representing the paths $Q(q_1(\varphi)), Q(q_2(\varphi)), 0\leq\varphi\leq\pi$ in $\SU(2)$.
   \includegraphics[width=0.9\textwidth]{S-3} \\
 \end{tabular}
 
 
 
+\section{Visualizing the exponential map}
 
+The path $q_1(t), 0\leq t \leq \pi$ from 1 to -1 in $\H_1$, 
+which is visualized in the previous section as the path $\angles{a_1,b_1,a_2}$ in $\S^3$,
+can also be used to visualize the quaternion exponential map. This is because by
+Lemma \ref{lemma:exp_formula}, $q_1(t) = \exp(t \vec{k})$. In general if $\vec{v}\in\R^3$ has norm 1,
+then $\exp(t \vec{v}), 0\leq t \leq\pi$ is the path in $\H_1$ from 1 to -1, 
+represented by the straight path from $a_1$ along the vector $\vec{v}\in B_{\text{right}}$ to the boundary
+of $B_{\text{right}}$, and then reverse along the vector $\vec{v}\in B_{\text{left}}$ to $a_2$.
+\begin{corollary}
+The quaternion exponential maps the closed ball in $\R^3$ of radius $\pi$ (considered as
+a subset of $\H_0$) onto $\H_1$, sending every point in the boundary to -1. It maps the open ball homeomorphically onto $\H_1-\singleton{-1}$.
+\end{corollary}
 
+\section{The Belt Trick}
+The double cover of $\SO(3)$ by $\SU(2)$ can be used to explain the belt trick.
+In the belt game, person $L$ holds the left side of a belt and person $R$ holds the right side.
+The game is parameterized by an angle $\theta$ and has a setup phase and a trick phase.
+At the start of the setup phase, the belt is flat, fully extended, and horizontal everhwyere.
+Person $L$ must hold their end of the belt fixed in space for the entire duration of the
+setup and trick phases, especially making sure to not allow their end of the belto to rotate.
+During the settup phase, person $R$ rotates their end of the belt $\theta$ radians about the axis of the belt.
+If $\theta=2\pi$ then after the setup phase the belt will have one 360 degree twist. If 
+$\theta=4\pi$ then after the setup phase the belt will have one 720 degree twist.
+During the trick phase person $R$ is allowed to move their end of the belt in space, but they
+are not allowed to change the orientation of their end.
+This ensures that the amount of twist in the belt cannot be altered. If $\theta=4\pi$ there
+is a procedure that person $R$ can follow so that after the procedure, there is no longer any
+twist in the belt. The procedure is to pass their end of the belt behind the hands of the other person,
+necessarily letting go of their end of the belt with one hand for a moment, but always ensuring that
+their end of the belt has a constant orientation in space. This is the belt trick. Seemingly by magic
+the double twist in the belt has disappeared. If $\theta=2\pi$ then this procedure does not work
+and in fact no procedure works.
+
+We can model the belt trick mathematically as follows. Consider the belt to be a path $A(t)$ through $\SO(3)$.
+The parameter $t$ corresponds to the distance along the belt from the left side and 
+$A(t)$ is the orientation in space of the surface of the belt at position $t$. 
 
 
 
