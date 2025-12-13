@@ -1169,7 +1169,7 @@ It is possible to \emph{visualize} $\S^3$ and $\R\P^3$ because they are both hom
  we will tacitly identify $\S^3$ and $\R\P^3$ with their respective model
  spaces and we will give excplicit definitions of $\tau$,  $\mu$  and $\sigma$ 
  using  $B$, $B_{\text{left}}$ and $B_{\text{right}}$.
- For any point $p$ in the disjoint union of $B_{\text{left}}$ and  $B_{\text{left}}$ let $[p]\in\S^3$
+ For any point $p$ in the disjoint union of $B_{\text{left}}$ and  $B_{\text{right}}$ let $[p]\in\S^3$
 be its image under the quotient map. Similarly for any $s\in B$ let $[s]\in \R\P^3$ be its image
 under the quotient map. 
 
@@ -1312,18 +1312,21 @@ a subset of $\H_0$) onto $\H_1$, sending every point in the boundary to -1. It m
 \end{corollary}
 
 \section{The Belt Trick}
-The double cover of $\SO(3)$ by $\SU(2)$ can be used to explain the belt trick.
+The double cover of $\SO(3)$ by $\SU(2)$, and in particular our visualization of it
+discussed aobve, can be used to understand the belt trick.
 In the belt game, person $L$ holds the left side of a belt and person $R$ holds the right side.
 The game is parameterized by an angle $\theta$ and has a setup phase and a trick phase.
-At the start of the setup phase, the belt is flat, fully extended, and horizontal everhwyere.
+At the start of the setup phase, the belt is flat, fully extended, and the surface of the belt is
+horizontal everhwyere.
 Person $L$ must hold their end of the belt fixed in space for the entire duration of the
-setup and trick phases, especially making sure to not allow their end of the belto to rotate.
+setup and trick phases, especially making sure to not allow their end of the belt to rotate.
 During the settup phase, person $R$ rotates their end of the belt $\theta$ radians about the axis of the belt.
 If $\theta=2\pi$ then after the setup phase the belt will have one 360 degree twist. If 
 $\theta=4\pi$ then after the setup phase the belt will have one 720 degree twist.
 During the trick phase person $R$ is allowed to move their end of the belt in space, but they
-are not allowed to change the orientation of their end.
-This ensures that the amount of twist in the belt cannot be altered. If $\theta=4\pi$ there
+are not allowed to change the orientation of their end. Specifically the face of the belt surface that
+is facing up must remain facing up during the trick phase. 
+This seemingly ensures that the amount of twist in the belt cannot be altered. If $\theta=4\pi$ there
 is a procedure that person $R$ can follow so that after the procedure, there is no longer any
 twist in the belt. The procedure is to pass their end of the belt behind the hands of the other person,
 necessarily letting go of their end of the belt with one hand for a moment, but always ensuring that
@@ -1331,9 +1334,30 @@ their end of the belt has a constant orientation in space. This is the belt tric
 the double twist in the belt has disappeared. If $\theta=2\pi$ then this procedure does not work
 and in fact no procedure works.
 
-We can model the belt trick mathematically as follows. Consider the belt to be a path $A(t)$ through $\SO(3)$.
+We can model the belt trick mathematically as follows. A configuration of the belt during the belt game
+gives us a path $A(t)$ through $\SO(3)$.
 The parameter $t$ corresponds to the distance along the belt from the left side and 
-$A(t)$ is the orientation in space of the surface of the belt at position $t$. 
+$A(t)$ is the orientation in space of the surface of the belt at position $t$. We define $A(0)$ to be the identity and we fix an orthonormal frame $\vec{i}, \vec{j}, \vec{k}$ so that the origin is in the center of the top surface
+of the left side of the belt, $\vec{k}$ is parallel to the centerline of the belt, $\vec{i}$ lies in the surface of the belt, is orthogonal to $\vec{k}$, and points to the right from the point-of-view of person $L$, and
+$\vec{j}$ points straight down. $A(t)$ is the matrix of the rotation corresponding to the orientation of the surface of the belt at position $t$. Let $t=1$ correspond to the right side of the belt. After the
+setup phase, if $\theta$ is a multiple of $2\pi$ then $A(1)$ is the identity and so $A(t)$ is a loop
+in $\SO(3)$. During the trick phase, the procedure carried out by player $R$ yields a homotopy of
+the loop $A(t)$. The goal of player $R$ is to produce a homotopy to the null loop at the identity, by removing the
+twist from the belt.
+
+Since $\SU(2)$ is the universal covering space of $\SO(3)$, $\SU(2)$ is simply connected and
+$\SO(3)$ is not. So there are loops at the identity in $\SO(3)$ that are not null-homotopic.
+Since the covering is a double-covering, a loop in $\SO(3)$ traced twice will always be
+null-homotopic. That is the explanation for the belt trick. We can use our visualization
+of the double covering to visualize that explanation.
+
+When $\theta=2\pi$ the belt game is modelled by the loop $\angles{a,b,a}$ in $B$ from the previous
+sections. This loop 
+in $\S^3$ is not null-homotopic, as its lift to $\R\P^3$, $\angles{a_1,b_1,a_2}$ is not a loop. 
+This proves that there is no procedure that player $R$ can follow to remove the twist from the belt.
+When $\theta=4\pi$ the belt game is modelled by the loop $\angles{a,b,a,b,a}$ in $B$ from the
+previous sections. This loop in $\S^3$ is null-homotopic, as its lift to the simply-connected universal
+covering space $\R\P^3$ is $\angles{a_1,b_1,a_2,b_2,a_1}$ which is a loop.
 
 
 
