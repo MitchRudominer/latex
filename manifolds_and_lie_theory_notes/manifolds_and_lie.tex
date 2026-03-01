@@ -1,0 +1,59 @@
+\documentclass[oneside,12pt]{amsart}
+
+\usepackage{amsmath,amssymb,latexsym,eucal,amsthm,tikz-cd,array,multirow}
+
+\input{mathdefs}
+\input{theoremstyles}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\title{Notes On Manifolds, Lie Groups and Lie Algebras}
+\author{Mitch Rudominer}
+
+\maketitle
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Lie Groups}
+
+\begin{exercise}[Problem 2-11 (a) on page 561 of \cite{Lee_Smooth_Book}]
+Suppose $M$ is a homogeneous $G$-space. Show that all of its components are diffeomorphic to one another, and there is an open subgroup $G_0\subseteq G$ such that each component is a homogeneous $G_0$-space.
+\end{exercise}
+\begin{proof}
+It is clear that all of the components of $M$ are diffeomorphic to each, because given any two points $p,q\in M$, there is a diffeomorphism of $M$ taking $p$ to $q$. This restricts
+to a diffeomorphism from the component containing $p$ to the component containing $q$.
+
+Now fix a point $p$ and let $M_1$ be the component of $M$ containing $p$. Let $G_0$ be the component of the identity
+in $G$, which is the unique open, connected subgroup of $G$.
+We claim that $G_0$ acts transitively on $M_1$.
+
+Let $\varphi_p:G\map M$ be the $p$-orbit map. For the sake of
+concreteness let us suppose that $G$ acts on the left. So 
+$\varphi_p(g) = gp$. $\varphi_p$ is continuous so $\varphi_p[G_0]$
+is connected and since $\varphi_p(e) = p$, $p\in\varphi_p[G_0]$,
+so $\varphi_p[G_0]\subset M_1$. We must show that 
+$\varphi_p[G_0]=M_1$.
+
+Let $H$ be the stabilizer of $p$. So $G/H$ is diffeomorphic to
+$M$ where $G/H$ is the left coset space of $H$. Let 
+$\pi:G\map G/H \approx M$ be the quotient map.
+
+Consider the set $X = G_0 H$. On the one hand $X$ is a union of
+left cosets of $H$ so $X$ is $\pi$-saturated. On the other hand
+$X$ is a union of right cosets of $G_0$ so it is a union of
+connected components of $G$ so it is clopen. Also 
+$\varphi_p[X] = \varphi_p[G_0]$ so $\varphi_p[G_0]$ is clopen
+in $M$, so $\varphi_p[G_0] = M_1$.
+\end{proof}
+
+\begin{exercise}[Problem 21-17 on page 562 of \cite{Lee_Smooth_Book}]
+Suppose a Lie group acts smoothly (but not necessarily properly or freely) on a smooth manifold $M$. Show that each orbit is an immmersed submanifold of $M$, which is embedded if the action is proper.
+\end{exercise}
+
+\bibliographystyle{amsalpha}
+\bibliography{math}
+
+\end{document}
