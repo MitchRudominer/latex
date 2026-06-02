@@ -1430,10 +1430,13 @@ iff $t=\exp(i\theta)$.
 \end{proof}
 
 \begin{corollary}
-Fix $s\in\H_1$. For all $x\in\H_1$, $\cH(x) = \cH(s)$ iff $x=s\exp(i\theta)$ with $\theta\geq 0$.
+Fix $s\in\H_1$ and let $u=\cH(s)$. Then 
+$$\cH^{-1}(u)=\setof{s\exp(i\theta)}{0\leq\theta<2\pi}.$$
 \end{corollary}
 \begin{proof}
-Let $t= s^{-1} x$ and apply the previous lemma.
+Let $x\in \cH^{-1}(u)$.
+Let $t= s^{-1} x$. Then $\cH(s)=\cH(x)=\cH(st)$. By the previous lemma, $x=s\exp(i\theta)$ for
+some $\theta$.
 \end{proof}
 
 \begin{theorem}[Hopf Fibration]
@@ -1443,6 +1446,19 @@ $\S^3$ is a circle bundle over $\S^2$.
 $\cH$ is a topological quotient map from $\S^3$ onto $\S^2$. For each element of $u\in\S^2$ the fiber
 $\cH^{-1}(u)$ is, by the Corollary, homeomorphic to a circle.
 \end{proof}
+
+We can also think about the Hopf Fibration in terms of group actions. Consider the natural
+left action of $\SU(3)$ on $\S^2$. This action is transitive. The stabilizer of any vector
+$\vec{v}$ of length one is the subgroup of rotations with axis of rotation $\vec{v}.$
+Fix any $\vec{v}$ and let $S$ be the stabilizer group of $\vec{v}$. Then $\S^2$ is
+homeomorphic to the left coset space of $S$. This shows that $\SU(3)$ is also a circle bundle
+over $\S^2$.
+
+
+Now identify $\S^2$ with $\H_0\intersect\H_1$ and fix the point $i\in\S^2$. The function
+$\Pi$ composed with the group action in the previous paragraph gives us a left action
+of $\H_1$ on $\S^2$. The stabilizer of $i$ is $\C=\setof{\exp(i \theta)}{0\leq \theta < 2\pi}$.
+So $\S^2$ is homeomorphic to the left coset space of $\C$.
 
 
 
