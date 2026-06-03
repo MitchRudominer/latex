@@ -1386,6 +1386,14 @@ covering space $\R\P^3$ is $\angles{a_1,b_1,a_2,b_2,a_1}$ which is a loop.
 
 \section{Hopf Fibration and Spinors}
 
+The Hopf Fibration is a presentation of $\S^3$ as a circle-bundle over $\S^2$. Spinors,
+in this context, refers to a way in which the Hopf Fibration intermediates between
+$\SU(2)$ and its natural action on $\R^3$ via the double cover of $\SO(3)$. We first
+present these ideas purely in the domain of the Quathernions, and then we present them
+in the way that physicists think about them in terms of $\C^2$ and the Block Sphere.
+
+\subsection{Hopf Fibration using Quaternions}
+
 Recall that $\H_1$ is the group of unit quaternions, and that is is isomorphic
 to $\SU(2)$ and homeomorphic to $\S^3$, and that $\H_0$ is the Lie algebra of pure
 quaternions and that it is isomorphic to $\su(2)$, and linearly isomorphic
@@ -1464,9 +1472,11 @@ of $\H_1$ on $\S^2$: $(s,v) \mapsto s v s^{-1}$, for $s\in\H_1$ and $v\in\H_1\in
 The stabilizer of $i$ is $\S^1=\setof{\exp(i \theta)}{0\leq \theta < 2\pi}$.
 So $\S^2$ is homeomorphic to the left coset space of $\S^1$ in $\H_1$.
 
-For $s\in\H_1$, let $L_s:\H_1\map\H_1$ be left multiplication by $s$.
+Recall that for $q\in\H$, $L_q:\H\map\H$ is left multiplication by $q$.
+For $s\in\H_1$, we will use the same symbol for the restriction $L_s:\H_1\map\H_1$. It
+will be clear from context whether we are refering to the full function or the restriction.
 
-\begin{theorem}[Existence of Spinors]
+\begin{theorem}
 The natural left action of $\H_1$ on itself, $s\mapsto L_s$, descends over the fibers of $\cH$ to
 an action of $\H_1$ on $\S^2$, and this is the natural action deriving from the double cover of $\SO(3)$, namely $s\mapsto \Pi_s$.
 
@@ -1488,11 +1498,47 @@ $\Pi_s(\cH(t))=\Pi_s(\cH(r))$ so by (1) $\cH(L_s(t)) = \cH(L_s(r))$ so
  $L_s(t) \equiv_{\cH} L_s(r)$.
 \end{proof}
 
-In the context of this theorem, the elements of $\H_1$ are called \emph{spinors}. They are objects
-that intermediate between the elements of $\H_1$ and the elements of $\S^2$. Instead of an element
-of $\H_1$ acting directly on the elements of $\S^2$, we can instead think about an element of 
-$\H_1$ acting on the elements of $\H_1$ (via left-multiplication) and that action inducing an
-action on $\S^2$ via $\cH$. We will discuss more about the appropriateness of the name ``spinor" below.
+We can trivially extend the previous ideas by taking the cross product with $\R^{+}$:
+$\R^4-\singleton{0}$ is a circle-bundle over $\R^3-\singleton{0}$. We might
+as well plug in the origins too:
+Let $\cH^{\prime}:\H\to\R^3$ be defined by:
+\begin{itemize}
+  \item $\cH^{\prime}(0) = 0$
+  \item For $q\not=0$, let $s=q/|q|$, and let $\cH^{\prime}(q) = |q| \cH(s)$.
+\end{itemize}
+
+\begin{lemma}
+\label{lemma-hprime-fibers}
+Fix $q\in\H$ and let $x=\cH^{\prime}(q)\in\R^3$. Then 
+$$(\cH^{\prime})^{-1}(x)=\setof{q\exp(i\theta)}{0\leq\theta<2\pi}.$$
+\end{lemma}
+\begin{proof}
+Let $q,r\in\H$, both non-zero. Let $u=q/|q|, v=r/|r|$. Then $\cH^{\prime}(q)=\cH^{\prime}(r)$
+iff $|q|=|r|$ and $\cH(u)=\cH(v)$. By corollary \ref{corollary-h-fibers}
+$\cH(u)=\cH(v)$ iff $v=u\exp(i\theta)$ for some $\theta$.
+\end{proof}.
+
+For $s\in\H_1$ we defined $\Pi_s$ above to be a rotation of $\S^2$.
+Here we will use the same symbol $\Pi_s$ to mean the rotation applied to all of $\R^3$.
+
+\begin{theorem}
+The natural left action of $\H_1$ on $\H$, $s\mapsto L_s$, where now $L_s$ is left-multiplication
+on all of $\H$,
+
+ descends over the fibers of $\cH^{\prime}$ to
+an action of $\H_1$ on $\R^3$, and this is the natural action deriving from the double cover of $\SO(3)$, namely $s\mapsto \Pi_s$.
+
+More precisely, for $s\in \H_1$, $L_s$ maps each fiber of $\cH^{\prime}$ to another fiber of $\cH^{\prime}$ and so it
+induces a smooth function on the quotient space $\R^3$, and this function is $\Pi_s$.
+
+\end{theorem}
+
+
+In the context of this theorem, the elements of $\H$ are called \emph{spinors}. They are objects
+that intermediate between the elements of $\H_1$ and the elements of $\R^3$. Instead of an element
+of $\H_1$ acting directly on the elements of $\R^3$, we can instead think about an element of 
+$\H_1$ acting on the elements of $\H$ (via left-multiplication) and that action inducing an
+action on $\R^3$ via $\cH^{\prime}$. We will discuss more about the appropriateness of the name ``spinor" below.
 
 
 
