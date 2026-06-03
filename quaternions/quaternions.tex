@@ -1391,6 +1391,8 @@ to $\SU(2)$ and homeomorphic to $\S^3$, and that $\H_0$ is the Lie algebra of pu
 quaternions and that it is isomorphic to $\su(2)$, and linearly isomorphic
 to $\R^3$ via the identification $i\mapsto\vec{i}$, $j\mapsto\vec{j}$, $k\mapsto\vec{k}$.
 
+It follows that $\H_0\intersect\H_1$ is homeomorphic to $\S^2$, the unit sphere in $\R^3$.
+
 Let $\vec{v}\in \R^3, |\vec{v}|=1$ and let $v = \begin{pmatrix}0 \\ \vec{v}\end{pmatrix} \in\H_0\intersect \H_1$.
 Let $\theta\geq 0$.
 Recall that $\exp(\theta v) =  \begin{pmatrix}\cos(\theta) \\ \sin(\theta)\vec{v}\end{pmatrix}.$
@@ -1409,7 +1411,6 @@ $2\theta$ radians about $\vec{v}$. More precisely this means
 rotation by $2\theta$ radians in the counter-clockwise direction, in the plane
 orthogonal to $\vec{v}$, oriented so that $\vec{v}$ is the positive normal direction.
 
-Let $\S^2$ be the unit sphere in $\R^3$.
 
 \begin{definition} Let $\cH:\H_1\map\S^2$ be defined by $\cH(s) = f(\Pi(s)(\vec{i}))$. In other words,
 $\cH(s) = f(s i \bar{s})$. $\cH$ is called the \emph{Hopf projection.}
@@ -1417,11 +1418,11 @@ $\cH(s) = f(s i \bar{s})$. $\cH$ is called the \emph{Hopf projection.}
 
 
 It is overly formal for us to continue to use the function $f$. Instead from now on we fallback to our convention
-of identifying $\R^3$ and $\H_0$. Similarly from now on we drop the distinction between $\vec{v}$ and $v$.
+of identifying $\R^3$ with $\H_0$. Similarly from now on we drop the distinction between $\vec{v}$ and $v$.
 Thus we will write that $\Pi_s(u) = s u \bar{s}$ and $\cH(s) = \Pi_s(i) = s i \bar{s}$.
 
 \begin{lemma}
-Let $s, t \in\H_1$. Then $\cH( s t) = \cH(s)$ iff $t=\exp(i\theta)$ with $\theta\geq 0$.
+Let $s, t \in\H_1$. Then $\cH( s t) = \cH(s)$ iff $t=\exp(i\theta)$ for some $\theta\in\R$.
 \end{lemma}
 \begin{proof}
 $\cH( s t) = \cH(s)$ iff $s t i t^{-1} s^{-1} = s i s^{-1}$ iff $t i t^{-1} = i$ iff $t$ and $i$ commute
@@ -1430,6 +1431,7 @@ iff $t=\exp(i\theta)$.
 \end{proof}
 
 \begin{corollary}
+\label{corollary-h-fibers}
 Fix $s\in\H_1$ and let $u=\cH(s)$. Then 
 $$\cH^{-1}(u)=\setof{s\exp(i\theta)}{0\leq\theta<2\pi}.$$
 \end{corollary}
@@ -1450,15 +1452,47 @@ $\cH^{-1}(u)$ is, by the Corollary, homeomorphic to a circle.
 We can also think about the Hopf Fibration in terms of group actions. Consider the natural
 left action of $\SU(3)$ on $\S^2$. This action is transitive. The stabilizer of any vector
 $\vec{v}$ of length one is the subgroup of rotations with axis of rotation $\vec{v}.$
+This group is isomorphic to $\S^1$, the unit circle in $\C$.
 Fix any $\vec{v}$ and let $S$ be the stabilizer group of $\vec{v}$. Then $\S^2$ is
-homeomorphic to the left coset space of $S$. This shows that $\SU(3)$ is also a circle bundle
+homeomorphic to the left coset space of $S\cong \S^1$. This shows that $\SU(3)$ is also a circle bundle
 over $\S^2$.
 
 
 Now identify $\S^2$ with $\H_0\intersect\H_1$ and fix the point $i\in\S^2$. The function
 $\Pi$ composed with the group action in the previous paragraph gives us a left action
-of $\H_1$ on $\S^2$. The stabilizer of $i$ is $\C=\setof{\exp(i \theta)}{0\leq \theta < 2\pi}$.
-So $\S^2$ is homeomorphic to the left coset space of $\C$.
+of $\H_1$ on $\S^2$: $(s,v) \mapsto s v s^{-1}$, for $s\in\H_1$ and $v\in\H_1\intersect\H_0\cong \S^2$.
+The stabilizer of $i$ is $\S^1=\setof{\exp(i \theta)}{0\leq \theta < 2\pi}$.
+So $\S^2$ is homeomorphic to the left coset space of $\S^1$ in $\H_1$.
+
+For $s\in\H_1$, let $L_s:\H_1\map\H_1$ be left multiplication by $s$.
+
+\begin{theorem}[Existence of Spinors]
+The natural left action of $\H_1$ on itself, $s\mapsto L_s$, descends over the fibers of $\cH$ to
+an action of $\H_1$ on $\S^2$, and this is the natural action deriving from the double cover of $\SO(3)$, namely $s\mapsto \Pi_s$.
+
+More precisely, for $s\in \H_1$, $L_s$ maps each fiber of $\cH$ to another fiber of $\cH$ and so it
+induces a smooth function on the quotient space $\S^2$, and this function is $\Pi_s$.
+
+\end{theorem}
+\begin{proof}
+For $t,r\in\H_1$, write $t \equiv_{\cH} r$ iff $\cH(t) = \cH(r)$. We need to prove two things.
+\begin{enumerate}
+\item For all $s,t,r\in\H_1$, if $t\equiv_{\cH} r$, then $L_s(t) \equiv_{\cH} L_s(r)$, and
+\item For all $s,t\in\H_1$, $\Pi_s(\cH(t)) = \cH(L_s(t))$.
+\end{enumerate}
+First we prove (2). Fix $s,t\in\H_1$ and let $u=\cH(t)$.
+Then $\cH(L_s(t)) = st i t^{-1} s^{-1} = s u s^{-1} = \Pi_s(u) = \Pi_s(\cH(t))$.
+
+Next notice that (1) follows from (2). Because if $t\equiv_{\cH} r$ then 
+$\Pi_s(\cH(t))=\Pi_s(\cH(r))$ so by (1) $\cH(L_s(t)) = \cH(L_s(r))$ so
+ $L_s(t) \equiv_{\cH} L_s(r)$.
+\end{proof}
+
+In the context of this theorem, the elements of $\H_1$ are called \emph{spinors}. They are objects
+that intermediate between the elements of $\H_1$ and the elements of $\S^2$. Instead of an element
+of $\H_1$ acting directly on the elements of $\S^2$, we can instead think about an element of 
+$\H_1$ acting on the elements of $\H_1$ (via left-multiplication) and that action inducing an
+action on $\S^2$ via $\cH$. We will discuss more about the appropriateness of the name ``spinor" below.
 
 
 
