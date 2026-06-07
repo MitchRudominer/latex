@@ -1543,21 +1543,170 @@ action on $\R^3$ via $\cH^{\prime}$. We will discuss more about the appropriaten
 
 \subsection{The Complex Projective Line}
 
-In this subsection we will temporarily step away from the Quatrernions. We study
+In this subsection we will temporarily step away from the Quaternions. We study
 the complex projective line $\C\P(1)$, stereographic projection, and the Bloch Sphere.
 
 $\C\P(1) = \C^2 - \singleton{0} / \C$. In more detail, for $u,v\in\C^2$, both nonzero, say $u \equiv v$ iff there is
 an $\alpha\in\C$ such that $v=\alpha u$. Then $\C\P(1) = \C^2 -\singleton{0}/ \equiv$. 
 
 
-We will show that $\C\P(1)$ is
-homeomorphic to $\S^2$. Let $\C^{+} = \C \union \singleton{\infty}$ be the complex plain
-plus a point at infinity. Let $F:\C^2 - \singleton{(0,0} \map \C^{+}$ be defined by 
-$F(\alpha,\beta) = \frac{\alpha}{\beta}$ if $\beta\not=0$, and $F(\alpha,0)=\infty$. 
-$F(\alpha,\beta) = F(\gamma,\delta)$ iff 
+In this subsection we will show that 
+\begin{theorem}
+\label{theorem-cp1}
+ $\C\P(1)$ is homeomorphic to $\S^2$. 
+\end{theorem}
+
+The rest of this subsection will constitute a proof of this theorem.
+
+We will define a continuous, surjective, quotient map $G:\C^2-\singleton{(0,0)} \map \S^2$ such that
+the fibers of $G$ are the equivalence classes of $\equiv$. So $G$ will descend to
+a homeomorphism $\bar{G}:\C\P(1)\map\S^2$.
+
+
+Let $\C^{+} = \C \union \singleton{\infty}$ be the complex plain
+plus a point at infinity.  We will define $G=H\circ F$ where
+$F:\C^2-\singleton{(0,0)} \to \C^{+}$ and $H:\C^{+}\map\S^2$. 
+
+In the course of
+defining $F$ and $H$ we will be making three arbitrary choices that
+will affect the precise definition of the final function $G$.
+It will be important for us to keep track of these three arbitrary choices because
+we will want to understand the effect of the choices on $G$. For
+each of the arbitrary choices we will pick one solution for  the choice and refer to this solution
+as the \emph{Physically Natural Choice} and refer to the resulting
+$G:\C^2-\singleton{(0,0)}\map\S^2$ as the \emph{Physcally Natural} quotient map $G$.
+
+To start with we must define a function
+$F:\C^2 - \singleton{(0,0} \map \C^{+}$ and this
+brings us to our first arbitrary choice.
+
+\textbf{Arbitrary Choice 1}\\
+We can define $F$ as either
+\begin{itemize}
+  \item $F(\alpha,\beta) = \frac{\alpha}{\beta}$ or
+  \item $F(\alpha,\beta) = \frac{\beta}{\alpha}$.
+\end{itemize}
+
+Let's call the first choice the A/B choice and the second choice the B/A choice.
+We will call B/A the physically natural choice and so we choose to make the following
+definition: 
+
+Let $F:\C^2 - \singleton{(0,0)} \map \C^{+}$ be defined by 
+$F(\alpha,\beta) = \frac{\beta}{\alpha}$ if $\alpha\not=0$, and $F(0,\beta)=\infty$. 
+
+
+\begin{claim}
+$F(\alpha,\beta) = F(\gamma,\delta)$ iff $(\alpha,\beta) \equiv (\gamma,\delta)$.
+\end{claim}
+\begin{proof}
+Suppose $F(\alpha,\beta) = F(\gamma,\delta)$. If $\alpha=0$ then $\beta\not=0$ and 
+$F(\alpha,\beta) = F(\gamma,\delta) = \infty$ so $\gamma=0$ and 
+$(\gamma,\delta) = \epsilon(\alpha,\beta)$ where $\epsilon=\frac{\delta}{\beta}$. 
+If $\alpha\not=0$ then $F(\alpha,\beta) = F(\gamma,\delta) \not= \infty$ so 
+$\gamma\not=0$ and  $\frac{\beta}{\alpha}=\frac{\delta}{\gamma}$ so
+$(\gamma,\delta) = \epsilon(\alpha,\beta)$ where $\epsilon=\frac{\delta}{\beta}=\frac{\gamma}{\alpha}$.
+
+Conversely suppose $(\alpha,\beta) = \epsilon(\gamma,\delta)$, with $\epsilon\not=0$. 
+If $\alpha=0$ then $\gamma=0$ so
+$F(\alpha,\beta)=F(\gamma,\delta)=\infty$. If $\alpha\not=0$ then $\gamma\not=0$ and
+$\frac{\beta}{\alpha}=\frac{\epsilon\delta}{\epsilon\gamma}=\frac{\delta}{\gamma}$.
+\end{proof}
+
+
 $F$ is
-a quotient map and the fibers of $F$ are the equivalence classes of $\equiv$, so 
+a surjective quotient map and by the Claim the fibers of $F$ are the equivalence classes of $\equiv$, so 
 $F$ descends to a homeomorphism $\bar{F}:\C\P(1)\map\C^{+}.$ 
+
+Now we need to define a homeomorphism
+$H:\C^{+}\map\S^2$. We will define the inverse function via stereographic projection. This
+brings us to our next two arbitrary choices.
+
+\textbf{Arbitrary Choice 2}\\ 
+How should we embed the the complex plane $\C$ into $\R^3$?\\
+
+To more precisely specify what we mean by arbitrary choice 2, we want to make a choice of two
+orthogonal unit vectors $\vec{v}_{1}$ and $\vec{v}_{i}$ in $\R^3$ and embed $\C$ into $\R^3$ 
+linearly by sending $1$ to $\vec{v}_{1}$ and $i$ to $\vec{v}_{i}$.
+
+\begin{definition}
+By the \emph{physically natural embedding} of $\C$ into $\R^3$ we mean the embedding in
+which $\vec{v}_{1} = \vec{i}$ and $\vec{v}_{i} = \vec{j}$. In other words the positive reals
+map to the positive $x$-axis and the positive imaginaries map to the positive $y$-axis.
+\end{definition}
+
+
+\textbf{Arbitrary Choice 3}\\ 
+From which point should we perform the projection?
+
+\begin{definition}
+By the \emph{physically natural stereographic projection} we mean the stereographic projection in
+which we use the physically natural embedding of $\C$ into $\R^3$ and we perform the
+projection from the south pole, i.e. the point $-\vec{k}=(0,0,-1)$.
+\end{definition}
+
+
+Here, as usual, $(\vec{i},\vec{j},\vec{k})$ is the standard right-handed, orthogonal basis for $\R^3$.
+
+
+
+We flesh out the definition of the physically natural stereograpic projection and that, suitably
+generalized, will also
+serve as the definition of stereograpic projection in general, for other arbitrary choices
+(2) and (3). We define a function $Sp:\S^2\map\C^{+}$ as follows. $Sp(0,0,-1)=\infty$. (In general $Sp(p)=\infty$ for $p$ the
+choice of point in Arbitrary choice 3.) For
+$p\in\S^2, p\not=(0,0,-1)$ we let $Sp(p)$ be the unique point $z$ in $\C$ such that the ray
+from $(0,0,-1)$ to $p$ passes through $z$. For the physically natural stereographic
+projection this means that $Sp(0,0,1) = 0$. (In general $Sp(p) = 0$ for $p$ the antipodal point to the choice of point in Arbitrary choice 3.)
+For $p$ not the north or south poles,
+  $z=Sp(p)=s e^{i\phi}$ where $0\leq\phi<2\pi$ is the longitude of $p$, and
+  $s=\tan(\frac{\theta}{2})$ where $0\leq\theta\leq\pi$ is the co-latitude of $p$. 
+
+  In more detail $\phi=0$ along the half great circle passing through the north and south poles and the point $(1,0,0)$ and $\phi$ increases in the counter-clockwise direction looking down from the north pole. In short, the longitude of $p$ is the $\arg$ of $z$. 
+
+   $\theta$ is the angle from the positive $z$ axis to the vector $p$. The image below gives a geometric proof that $s=\tan(\frac{\theta}{2})$.
+
+ \includegraphics[width=0.9\textwidth]{stereographic}
+
+A proof that $s=\tan(\frac{\theta}{2})$.
+
+
+ Putting all of our arbitrary choices together we define
+
+ \begin{definition}
+ The Physically Natural quotient $$G:\C^2-\singleton{0,0}\map\S^2$$ is defined by
+ $G(a,b) = p$
+ iff
+ \begin{itemize}
+ \item $a=0$ and $p=-\vec{k}$, or
+ \item $b=0$ and $p=\vec{k}$, or
+ \item $a\not=0$, $b\not=0$, and $\frac{b}{a}=s e^{i\phi}$ where $\phi$ is the longitude and $\theta$ is the co-latitude of $p$ and $s=\tan(\frac{\theta}{2})$.
+\end{itemize}
+ \end{definition}
+
+ \begin{proof}[Proof of Theorem \ref{theorem-cp1}]
+ By the earlier discussion, the fibers of $G$ are equal to the equivalence classes of $\equiv$ and so $G$ descends to a homeomorphism
+ $\bar{G}:\C\P(1)\map\S^2$.
+ \end{proof}
+
+ In the context of the map $\bar{G}$ we think of $\S^2$ as a \emph{model space} for $\C\P(1)$. It gives us a way of visualizing $\C\P(1)$. 
+ In quantum mechanics and quantum computing, this model is known as the Bloch spere. In quantum computing it represents the set of possible values of a single  qbit. In quantum mechanics it represents the spin state of a single electron.
+
+ Let $\S^3=\setof{v\in\C^2}{|v| = 1}$. Let $\hat{G} = \bar{G}\restr\S^3$. Since $\S^3$ intersects ever fiber of $G$, $\hat{G}:\S^3\map\S^2$ is also a
+ surjective quotient map. For $v,w\in\S^3$, $\hat{G}(v) = \hat{G}(w)$ iff $w=e^{i\theta}v$ for some $\theta\in\R$. Thus we see that, up to some isomorphisms,
+ $\hat{G}$ is the same function as the
+ Hopf projection from the previous subsection. In a later section, will be interested in comparing these functions excplicitly, not just up to isomorphism. Excplicitly
+ they are not exactly the same function. We want to understand how to explain the differences between the two functions in terms of different solutions
+ to arbitrary choices 1, 2 and 3.
+
+The function $\hat{G}:\S^3\map\S^2$ induces a function $\Sigma:\SU(2)\map\SO(3)$.
+Let $A\in\SU(2)$. We can think of $A$ as both a matrix and also a linear function from
+$\C^2$ to $\C^2$. For any $v\in\S^3$ and $\theta\in\R$, $A(e^{i\theta}v)=e^{i\theta}Av$, so $A$ maps fibers if $\hat{G}$
+to fibers of $\hat{G}$, so $A$ descends to a function $\Sigma_{A}:\S^2\map\S^2$. Of course, up to isomorphsim, $\Sigma$ is the same
+function as the function $\Pi$ from the previous subsection so
+$\Sigma_{A}\in\SO(3)$ and $\Sigma$ is another representation of the double cover of $\SO(3)$ by $\SU(2)$. Again, in a later section,
+we are going to be interested in explaining the excplict differences between $\Sigma$ and $\Pi$ in terms of the arbitrary
+choices 1, 2 and 3.
+
 
 \bibliographystyle{amsalpha}
 \bibliography{math}
