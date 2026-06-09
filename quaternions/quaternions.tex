@@ -1394,7 +1394,7 @@ in the way that physicists think about them in terms of $\C^2$ and the Block Sph
 
 \subsection{Hopf Fibration using Quaternions}
 
-Recall that $\H_1$ is the group of unit quaternions, and that is is isomorphic
+Recall that $\H_1$ is the group of unit quaternions, and that it is isomorphic
 to $\SU(2)$ and homeomorphic to $\S^3$, and that $\H_0$ is the Lie algebra of pure
 quaternions and that it is isomorphic to $\su(2)$, and linearly isomorphic
 to $\R^3$ via the identification $i\mapsto\vec{i}$, $j\mapsto\vec{j}$, $k\mapsto\vec{k}$.
@@ -1413,6 +1413,9 @@ by $\Pi = f\circ\Ad = \pi\circ Q$. In other words, for $s\in \H_1$ and
 $\vec{u}\in \R^3$, $\Pi(s)(\vec{u}) = s u \bar{s}$, where 
 $u = \begin{pmatrix}0 \\ \vec{u}\end{pmatrix} \in\H_0$. We will sometimes write $\Pi_s$ instead of $\Pi(s)$
 
+It is overly formal for us to continue to use the function $f$. Instead from now on we fallback to our convention
+of identifying $\R^3$ with $\H_0$. Similarly from now on we blur the distinction between $\vec{v}$ and $v$.
+Thus we will write that $\Pi_s(u) = s u \bar{s}$.
 
 Recall that $\Pi(\exp{\theta v})$ is rotation by
 $2\theta$ radians about $\vec{v}$. More precisely this means 
@@ -1420,14 +1423,9 @@ rotation by $2\theta$ radians in the counter-clockwise direction, in the plane
 orthogonal to $\vec{v}$, oriented so that $\vec{v}$ is the positive normal direction.
 
 
-\begin{definition} Let $\cH:\H_1\map\S^2$ be defined by $\cH(s) = f(\Pi(s)(\vec{i}))$. In other words,
-$\cH(s) = f(s i \bar{s})$. $\cH$ is called the \emph{Hopf projection.}
+\begin{definition} Let $\cH:\H_1\map\S^2$ be defined by $\cH(s) = \Pi(s)(\vec{i})=s i \bar{s}$. $\cH$ is called the \emph{Hopf projection.}
 \end{definition}
 
-
-It is overly formal for us to continue to use the function $f$. Instead from now on we fallback to our convention
-of identifying $\R^3$ with $\H_0$. Similarly from now on we drop the distinction between $\vec{v}$ and $v$.
-Thus we will write that $\Pi_s(u) = s u \bar{s}$ and $\cH(s) = \Pi_s(i) = s i \bar{s}$.
 
 \begin{lemma}
 Let $s, t \in\H_1$. Then $\cH( s t) = \cH(s)$ iff $t=\exp(i\theta)$ for some $\theta\in\R$.
@@ -1546,8 +1544,9 @@ action on $\R^3$ via $\cH^{\prime}$. We will discuss more about the appropriaten
 In this subsection we will temporarily step away from the Quaternions. We study
 the complex projective line $\C\P(1)$, stereographic projection, and the Bloch Sphere.
 
-$\C\P(1) = \C^2 - \singleton{0} / \C$. In more detail, for $u,v\in\C^2$, both nonzero, say $u \equiv v$ iff there is
-an $\alpha\in\C$ such that $v=\alpha u$. Then $\C\P(1) = \C^2 -\singleton{0}/ \equiv$. 
+Let $\C^{2-}  = \C^2-\singleton{(0,0)}$. Then
+$\C\P(1) = \C^{2-} / \C$. In more detail, for $u,v\in\C^2$, both nonzero, say $u \equiv v$ iff there is
+an $\alpha\in\C$ such that $v=\alpha u$. Then $\C\P(1) = \C^{2-}/ \equiv$. 
 
 
 In this subsection we will show that 
@@ -1558,14 +1557,14 @@ In this subsection we will show that
 
 The rest of this subsection will constitute a proof of this theorem.
 
-We will define a continuous, surjective, quotient map $G:\C^2-\singleton{(0,0)} \map \S^2$ such that
+We will define a continuous, surjective, quotient map $G:\C^{2-} \map \S^2$ such that
 the fibers of $G$ are the equivalence classes of $\equiv$. So $G$ will descend to
 a homeomorphism $\bar{G}:\C\P(1)\map\S^2$.
 
 
 Let $\C^{+} = \C \union \singleton{\infty}$ be the complex plain
 plus a point at infinity.  We will define $G=H\circ F$ where
-$F:\C^2-\singleton{(0,0)} \to \C^{+}$ and $H:\C^{+}\map\S^2$. 
+$F:\C^{2-} \to \C^{+}$ and $H:\C^{+}\map\S^2$. 
 
 In the course of
 defining $F$ and $H$ we will be making three arbitrary choices that
@@ -1574,10 +1573,10 @@ It will be important for us to keep track of these three arbitrary choices becau
 we will want to understand the effect of the choices on $G$. For
 each of the arbitrary choices we will pick one solution for  the choice and refer to this solution
 as the \emph{Physically Natural Choice} and refer to the resulting
-$G:\C^2-\singleton{(0,0)}\map\S^2$ as the \emph{Physcally Natural} quotient map $G$.
+$G:\C^{2-}\map\S^2$ as the \emph{Physcally Natural} quotient map $G$.
 
 To start with we must define a function
-$F:\C^2 - \singleton{(0,0} \map \C^{+}$ and this
+$F:\C^{2-} \map \C^{+}$ and this
 brings us to our first arbitrary choice.
 
 \textbf{Arbitrary Choice 1}\\
@@ -1591,7 +1590,7 @@ Let's call the first choice the A/B choice and the second choice the B/A choice.
 We will call B/A the physically natural choice and so we choose to make the following
 definition: 
 
-Let $F:\C^2 - \singleton{(0,0)} \map \C^{+}$ be defined by 
+Let $F:\C^{2-} \map \C^{+}$ be defined by 
 $F(\alpha,\beta) = \frac{\beta}{\alpha}$ if $\alpha\not=0$, and $F(0,\beta)=\infty$. 
 
 
@@ -1691,7 +1690,7 @@ A proof that $s=\tan(\frac{\theta}{2})$.
  In the context of the map $\bar{G}$ we think of $\S^2$ as a \emph{model space} for $\C\P(1)$. It gives us a way of visualizing $\C\P(1)$. 
  In quantum mechanics and quantum computing, this model is known as the Bloch spere. In quantum computing it represents the set of possible values of a single  qbit. In quantum mechanics it represents the spin state of a single electron.
 
- Let $\S^3=\setof{v\in\C^2}{|v| = 1}$. Let $\hat{G} = \bar{G}\restr\S^3$. Since $\S^3$ intersects ever fiber of $G$, $\hat{G}:\S^3\map\S^2$ is also a
+ Let $\S^3=\setof{v\in\C^2}{|v| = 1}$. Let $\hat{G} = G\restr\S^3$. Since $\S^3$ intersects every fiber of $G$, $\hat{G}:\S^3\map\S^2$ is also a
  surjective quotient map. For $v,w\in\S^3$, $\hat{G}(v) = \hat{G}(w)$ iff $w=e^{i\theta}v$ for some $\theta\in\R$. Thus we see that, up to some isomorphisms,
  $\hat{G}$ is the same function as the
  Hopf projection from the previous subsection. In a later section, will be interested in comparing these functions excplicitly, not just up to isomorphism. Excplicitly
@@ -1700,7 +1699,7 @@ A proof that $s=\tan(\frac{\theta}{2})$.
 
 The function $\hat{G}:\S^3\map\S^2$ induces a function $\Sigma:\SU(2)\map\SO(3)$.
 Let $A\in\SU(2)$. We can think of $A$ as both a matrix and also a linear function from
-$\C^2$ to $\C^2$. For any $v\in\S^3$ and $\theta\in\R$, $A(e^{i\theta}v)=e^{i\theta}Av$, so $A$ maps fibers if $\hat{G}$
+$\C^2$ to $\C^2$. For any $v\in\S^3$ and $\theta\in\R$, $A(e^{i\theta}v)=e^{i\theta}Av$, so $A$ maps fibers of $\hat{G}$
 to fibers of $\hat{G}$, so $A$ descends to a function $\Sigma_{A}:\S^2\map\S^2$. Of course, up to isomorphsim, $\Sigma$ is the same
 function as the function $\Pi$ from the previous subsection so
 $\Sigma_{A}\in\SO(3)$ and $\Sigma$ is another representation of the double cover of $\SO(3)$ by $\SU(2)$. Again, in a later section,
